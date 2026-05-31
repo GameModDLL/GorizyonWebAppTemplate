@@ -1,8 +1,7 @@
 name: Gorizyon Builder v8
 
 on:
-  repository_dispatch:
-    types: [aswv_build]
+  workflow_dispatch: # Actions sekmesinden "Run workflow" ile çalıştırmak için
 
 jobs:
   build:
@@ -18,17 +17,17 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
-      - name: Gradelw Yetkisini Düzenle
+      - name: Gradle Yetkisi Ver
         run: chmod +x gradlew
 
       - name: APK Derleme (Build)
         run: ./gradlew assembleDebug
-        
+
       - name: APK Dosyasını Artifact Olarak Kaydet
         uses: actions/upload-artifact@v4
         with:
-          name: Gorizyon-Build-${{ github.event.client_payload.app_name }}-${{ github.run_id }}
+          # AŞAĞIDAKİ ALANI İSTEDİĞİN İSİMLE DEĞİŞTİREBİLİRSİN
+          name: **Gorizyon-Proje-v1**-${{ github.run_id }}
           path: app/build/outputs/apk/debug/*.apk
-          retention-days: 5 # 5 gün boyunca indirilebilir kalır
-      
-    
+          retention-days: 5
+          
