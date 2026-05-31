@@ -1,7 +1,7 @@
 name: Gorizyon Builder v8
 
 on:
-  workflow_dispatch: # Actions sekmesinden "Run workflow" ile çalıştırmak için
+  workflow_dispatch:
 
 jobs:
   build:
@@ -26,8 +26,7 @@ jobs:
       - name: APK Dosyasını Artifact Olarak Kaydet
         uses: actions/upload-artifact@v4
         with:
-          # AŞAĞIDAKİ ALANI İSTEDİĞİN İSİMLE DEĞİŞTİREBİLİRSİN
-          name: **Gorizyon-Proje-v1**-${{ github.run_id }}
+          name: Gorizyon-Proje-v1
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 5
           
